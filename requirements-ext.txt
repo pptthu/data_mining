@@ -1,0 +1,4 @@
+# Thư viện cho phần mở rộng (cài thêm sau requirements.txt)
+scikit-image>=0.21
+opencv-python>=4.8
+streamlit>=1.28
