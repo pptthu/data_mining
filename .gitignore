@@ -30,3 +30,6 @@ $RECYCLE.BIN/
 # ---- Dữ liệu gốc: tải bằng script, không commit ----
 data/raw/*
 !data/raw/.gitkeep
+
+# ---- Đầu ra smoke run: không commit ----
+outputs/_smoke/
