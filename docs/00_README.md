@@ -1,7 +1,7 @@
 # Mục lục tài liệu
 
 - **Created**: 2026-12-16T10:51:47+07:00 (Thư, AI hỗ trợ)
-- **Last Updated**: 2026-12-16T10:51:47+07:00 (Thư, AI hỗ trợ) — tạo file
+- **Last Updated**: 2026-12-17T05:36:55+07:00 (Thư, AI hỗ trợ) — thêm INTERFACES_v1.md
 - **Status**: In Progress
 - **Purpose**: Mục lục mọi tài liệu trong `docs/`, gom theo vai trò. Thêm file mới thì thêm một dòng ở đây.
 
@@ -15,6 +15,7 @@
 | [TASKS.md](TASKS.md) | Việc của từng người, file bàn giao, lịch, thứ tự cắt khi trễ |
 | [rules/RULES_v1.md](rules/RULES_v1.md) | Quy trình một việc, 3 gate, luật đánh giá và chống rò rỉ, phân vai người và AI |
 | [rules/FOLDER_STRUCTURE_v1.md](rules/FOLDER_STRUCTURE_v1.md) | Cây thư mục, input/output, đặt tên log |
+| [rules/INTERFACES_v1.md](rules/INTERFACES_v1.md) | Module trong `src/`, người sở hữu, chữ ký hàm (hợp đồng giữa các thành viên) |
 | [rules/MD_CONVENTIONS_v1.md](rules/MD_CONVENTIONS_v1.md) | Header, ngày giờ, version, nhãn, checklist khi viết md |
 
 ## 2. Hướng dẫn và khuôn

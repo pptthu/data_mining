@@ -5,7 +5,7 @@
 3. Mỗi lần chỉ làm **một bước** của **một mã việc** (A0–A6, B1–B7, L0–L9) mà người dùng nêu. Chạy và kiểm, rồi giải thích ngắn và hỏi lại một câu what/why.
 4. Lệnh kiểm: `python -m pytest`. Smoke run: chạy notebook hoặc script với `SMOKE = True` (dữ liệu nhỏ, ghi vào `outputs/_smoke/`).
 5. Không bao giờ nói "chạy được", "pass" khi chưa có output thật. Không bịa số liệu, API, tham số.
-6. Chỉ sửa file thuộc việc đang làm (xem cột "File" trong `docs/TASKS.md`). Không đổi chữ ký hàm trong `src/` khi chưa báo Thư.
+6. Chỉ sửa file thuộc việc đang làm (xem cột "File" trong `docs/TASKS.md`). Không đổi chữ ký hàm trong `src/` khi chưa báo Thư. Xem `docs/rules/INTERFACES_v1.md`: chỉ sửa module của người đang làm, các module khác chỉ import.
 7. Ý tự thêm đánh `[đề xuất]`; chỗ cần người chọn đánh `[cần chốt]`. Không tự viết dàn ý desc thay người, không tự thêm thí nghiệm, không đổi cấu trúc thư mục.
 8. Cập nhật `progress_status.md` sau mỗi bước; ghi việc dùng AI vào `AI_usage.md`.
 
