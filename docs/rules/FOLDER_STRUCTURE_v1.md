@@ -1,12 +1,12 @@
 # Cấu trúc thư mục đồ án KTDL Dry Bean (v1)
 
 - **Created**: 2026-12-16T10:51:47+07:00 (Thư, AI hỗ trợ)
-- **Last Updated**: 2026-12-17T05:30:03+07:00 (Thư, AI hỗ trợ) — thêm `app/`, ghi chú thời điểm tạo `app/` và `images/`
+- **Last Updated**: 2026-12-17T05:36:55+07:00 (Thư, AI hỗ trợ) — `src/` theo dạng `<module>/<module>.py`, §2 trỏ sang INTERFACES_v1.md
 - **Status**: Review
 - **Duyệt**: chưa
 - **Purpose**: Cây thư mục của repo, input lấy từ đâu, output lưu ở đâu, đặt tên log, sản phẩm nộp nằm ở đâu.
 - **Dựa trên**: `LLMs_DL/docs/rules/FOLDER_STRUCTURE_v3.md`, `md-conventions.md` §5 (môn Deep Learning).
-- **References**: [RULES_v1.md](RULES_v1.md), [../TASKS.md](../TASKS.md)
+- **References**: [RULES_v1.md](RULES_v1.md), [INTERFACES_v1.md](INTERFACES_v1.md), [../TASKS.md](../TASKS.md)
 
 Ký hiệu: **(không commit)** = `.gitignore` chặn.
 
@@ -30,6 +30,8 @@ Ký hiệu: **(không commit)** = `.gitignore` chặn.
     │   ├── raw/                  (không commit) Dữ liệu gốc UCI, chỉ đọc
     │   └── splits/               File chia train/test dùng chung (chỉ số dòng + seed); sau G1 không ai sửa
     ├── src/                      Code dùng chung, có test
+    │   ├── config.py             Hằng số, đường dẫn, SMOKE (Thư)
+    │   └── <module>/<module>.py  Mỗi module một thư mục con, một người sở hữu (INTERFACES_v1.md)
     ├── notebooks/                Mỗi mã việc một notebook + notebook trình bày
     ├── tests/                    Unit test (pytest)
     ├── outputs/
@@ -41,19 +43,9 @@ Ký hiệu: **(không commit)** = `.gitignore` chặn.
     ├── images/                   Phần mở rộng: vài ảnh hạt đậu tự chụp, ảnh nhỏ (tạo khi làm B-ext)
     └── docs/                     Xem §3
 
-## 2. `src/` và `notebooks/` `[cần chốt]`
+## 2. `src/` và `notebooks/`
 
-Đề xuất ban đầu, chốt ở L1 (họp khởi động). Đổi tên hàm hoặc chữ ký sau khi chốt phải báo Thư.
-
-| File | Người phụ trách | Nội dung chính |
-|---|---|---|
-| `src/config.py` | Tiền (B1) | Seed, đường dẫn, `SMOKE`, số fold |
-| `src/data.py` | Tiền (B1) | Tải dữ liệu, loại trùng, đọc tên cột gốc |
-| `src/split.py` | Tiền (B1) | Chia phân tầng 80/20, ghi/đọc file trong `data/splits/`; đọc tập test bị chặn trước G3 |
-| `src/preprocess.py` | Tiền (B1) | Pipeline tiền xử lý: chuẩn hóa, phát hiện ngoại lai IQR (chỉ học trên train) |
-| `src/evaluate.py` | Toàn (A1) | Vòng stratified 10-fold CV, tính Macro-F1, Accuracy, confusion matrix; ghi log mỗi fold |
-| `src/rules.py` | Tiền (B2) | Rời rạc hóa theo phân vị, Apriori theo từng giống, chỉ số luật |
-| `src/cba.py` | Tiền (B3) | Xếp hạng luật, database coverage, dự đoán (luật đầu tiên khớp / bỏ phiếu đa số) |
+Danh sách module, người sở hữu và chữ ký hàm: xem [INTERFACES_v1.md](INTERFACES_v1.md).
 
 | Notebook | Người phụ trách |
 |---|---|
@@ -84,8 +76,8 @@ Ký hiệu: **(không commit)** = `.gitignore` chặn.
 ### 4.1 Input
 | Input | Lấy từ đâu | Lấy bằng cách nào | Lưu ở đâu | Commit? |
 |---|---|---|---|---|
-| Dry Bean (13.611 dòng) | UCI ID 602 | Hàm tải trong `src/data.py` (B1) | `data/raw/` | Không |
-| File chia dữ liệu | Sinh từ dữ liệu đã loại trùng (13.543 dòng) | `src/split.py` (B1) | `data/splits/split_v1.json` | Có |
+| Dry Bean (13.611 dòng) | UCI ID 602 | Hàm tải trong `src/data/data.py` (B1) | `data/raw/` | Không |
+| File chia dữ liệu | Sinh từ dữ liệu đã loại trùng (13.543 dòng) | `src/split/split.py` (B1) | `data/splits/split_v1.json` | Có |
 | Tham số chạy | `src/config.py` hoặc cell đầu notebook | — | Ghi lại vào `config.json` của lần chạy | — |
 | Ảnh tự chụp (mở rộng) | Nhóm tự chụp | — | `images/` | Có (ảnh nhỏ) |
 

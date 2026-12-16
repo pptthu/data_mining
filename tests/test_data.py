@@ -1,0 +1,25 @@
+"""Test khung module `data` (Tiền – B1): chỉ kiểm import được và đủ tên theo INTERFACES_v1.md §4.
+
+Người sở hữu (Tiền) bổ sung test cho logic khi điền thân hàm.
+"""
+import importlib
+
+MODULE = "src.data.data"
+FUNCTIONS = ['load_raw', 'drop_exact_duplicates', 'get_xy']
+
+
+def test_import_module():
+    importlib.import_module(MODULE)
+    importlib.import_module("src.data")
+
+
+def test_functions_exist():
+    mod = importlib.import_module(MODULE)
+    for name in FUNCTIONS:
+        assert callable(getattr(mod, name, None)), f"thiếu hàm {name}"
+
+
+def test_package_reexports():
+    pkg = importlib.import_module("src.data")
+    for name in ['load_raw', 'drop_exact_duplicates', 'get_xy']:
+        assert hasattr(pkg, name), f"__init__.py chưa export {name}"
