@@ -40,7 +40,7 @@ Scope: `data` (tải, loại trùng, chia dữ liệu, tiền xử lý), `clf` (
 - Tiêu đề PR cùng định dạng commit. Mô tả theo mẫu `.github/PULL_REQUEST_TEMPLATE.md`, ghi `Closes #<số issue>`.
 - PR nhỏ, một việc; không gộp nhiều mã việc vào một PR.
 - **Review:** Toàn và Tiền review chéo PR của nhau; **Thư duyệt và merge** mọi PR vào `main`. Mỗi người phải tự giải thích được code mình nộp.
-- PR của Thư do Toàn hoặc Tiền duyệt (main yêu cầu 1 lượt duyệt), sau đó Thư merge.
+- `main` yêu cầu 1 lượt Approve. PR của Toàn hoặc Tiền: Thư Approve rồi merge. PR của Thư: Thư được tự merge (quyền bypass của admin, chỉ áp dụng khi merge PR; vẫn không push thẳng lên `main` được); khuyến khích nhờ Toàn hoặc Tiền xem qua trước khi merge.
 
 ## 4. Điều cấm
 
