@@ -7,16 +7,24 @@ from __future__ import annotations
 
 # Bí danh kiểu để giữ nguyên chữ ký `dict[str, estimator]` trong INTERFACES_v1.md
 from sklearn.base import BaseEstimator as estimator
+from sklearn.dummy import DummyClassifier
+from sklearn.tree import DecisionTreeClassifier
+
+from src.config import SEED
 
 
 def make_baselines() -> dict[str, estimator]:
-    """Tạo các mô hình baseline.
+    """Tạo các mô hình baseline (PURPOSE §7).
 
     Đầu vào: không có.
-    Đầu ra: dict tên → estimator: DummyClassifier, DecisionTreeClassifier() mặc định.
-    Người sở hữu: Toàn – A2.
+    Đầu ra: {"dummy": luôn đoán giống phổ biến nhất,
+    "dt_default": DecisionTreeClassifier mặc định, chỉ cố định random_state}.
+    Người sở hữu: Toàn – A1.
     """
-    raise NotImplementedError("Toàn – A2")
+    return {
+        "dummy": DummyClassifier(strategy="most_frequent"),
+        "dt_default": DecisionTreeClassifier(random_state=SEED),
+    }
 
 
 def make_models(class_weight: bool) -> dict[str, estimator]:
