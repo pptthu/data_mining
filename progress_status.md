@@ -33,6 +33,7 @@ Trạng thái: ⬜ chưa làm · 🟨 đang làm · ✅ xong (chỉ ✅ sau khi 
 
 - `<lệnh>` → <pass/fail + output chính> (YYYY-MM-DD)
 - `python -m pytest -q` (Python 3.11.9, nhánh `A0-khung-code`) → 34 passed in 1.19s (2026-12-18, Toàn)
+- `python -m pytest -q` sau khi điền `src/evaluate/evaluate.py` → 44 passed in 1.71s (2026-12-18, Toàn)
 
 ## 4. Nhật ký
 
@@ -40,6 +41,7 @@ Mỗi buổi làm một dòng (tóm tắt 5 dòng thì ghi ở issue của việ
 
 - YYYY-MM-DD <người>: <mã việc> <đổi gì> → <kiểm bằng gì>
 - 2026-12-18 Toàn: A0 dựng venv 3.11, tạo nhánh, chép dữ liệu vào `data/raw/`; chốt nested CV cho A2 → pytest 34 passed, kiểm file xlsx 13.611 × 17, 68 dòng trùng (HOROZ)
+- 2026-12-18 Toàn: A1 (làm sớm) điền 4 hàm `evaluate.py`, thêm 10 test (đáp án slide Ch4 s59, `load_iris`) → pytest 44 passed
 
 ## 5. Blockers
 
