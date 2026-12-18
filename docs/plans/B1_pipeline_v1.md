@@ -1,7 +1,7 @@
 # B1 — Pipeline và chia dữ liệu (v1)
 
 - **Created**: 2026-12-18T00:00:00+07:00 (Tiền, AI hỗ trợ)
-- **Last Updated**: 2026-12-18T12:00:00+07:00 (Tiền, AI hỗ trợ) — cập nhật kết quả triển khai và kiểm thử B1
+- **Last Updated**: 2026-12-18T14:16:00+07:00 (Tiền, AI hỗ trợ) — cập nhật kết quả triển khai, unit test, Smoke/Normal và logging B1
 - **Status**: In Progress
 - **Duyệt**: chưa — chờ Toàn cross-review và Thư review PR #32
 - **Người phụ trách**: Tiền | **Mã việc**: B1 trong docs/TASKS.md
@@ -141,6 +141,13 @@ Kết quả mong đợi:
 - Có đủ `config.json`, `env.json`, `run.log`.
 - Log ghi được thông tin bắt đầu, nội dung và kết thúc.
 - Smoke run và normal run được lưu riêng.
+
+**Kết quả thực tế đã ghi nhận:**
+
+- Smoke run: PASS.
+- Normal run: PASS.
+- Cả hai lần chạy đều tạo đủ ba file logging.
+- Log có thông tin `RUN START`, `RUN END` và `SUMMARY`.
 
 ## Đánh giá
 
@@ -286,22 +293,72 @@ Kết quả mong đợi:
 - 2026-12-18: IQR chỉ dùng để phát hiện ngoại lai, không tự động xóa mẫu.
 - 2026-12-18: StandardScaler được đặt trong Pipeline để tránh data leakage.
 - 2026-12-18: Tập test chỉ được truy cập khi có `allow=True` tại gate G3.
+- 2026-12-18: Smoke và Normal run được lưu riêng để kiểm tra module B1 và cơ chế logging.
 
 ## Kết quả audit
 
 | Tiêu chí | ✔ / ✘ | Bằng chứng | Ghi chú |
 |---|---|---|---|
-| Đọc được dữ liệu gốc | Chờ audit | `src/data/data.py`, `tests/test_data.py` | Chưa ghi nhận audit độc lập |
-| Loại đúng 68 dòng trùng | Chờ audit | `drop_exact_duplicates()`, unit test | Dữ liệu sau loại trùng: 13.543 dòng |
-| Tạo split 80/20 | Chờ audit | `data/splits/split_v1.json`, `tests/test_split.py` | Seed 42 |
-| Lưu và đọc JSON | Chờ audit | `save_split()`, `read_split()` | Có file split |
-| Khóa test | Chờ audit | `load_test()`, `tests/test_split.py` | Kiểm tra quyền truy cập qua unit test |
-| Pipeline chuẩn hóa | Chờ audit | `make_pipeline()`, `tests/test_preprocess.py` | |
-| IQR không leakage | Chờ audit | `iqr_outlier_mask()`, `tests/test_preprocess.py` | |
-| Run logging | Chờ audit | `src/run_log/run_log.py`, `tests/test_run_log.py` | |
+| Đọc được dữ liệu gốc | Đạt | `load_raw()`, Smoke/Normal log | 13.611 dòng, 17 cột |
+| Loại đúng 68 dòng trùng | Đạt | `drop_exact_duplicates()`, Smoke/Normal log | Còn 13.543 dòng |
+| Tạo split 80/20 | Đạt | `split_v1.json`, Smoke/Normal log | Train 10.834, Test 2.709 |
+| Lưu và đọc JSON | Đạt | `save_split()`, `read_split()`, unit test | File split hiện tại được đọc và xác thực hash |
+| Khóa test | Đạt | `load_test()`, `tests/test_split.py` | Kiểm tra qua unit test |
+| Pipeline chuẩn hóa | Đạt | `make_pipeline()`, `tests/test_preprocess.py` | Kiểm tra qua unit test |
+| IQR không leakage | Đạt | `iqr_outlier_mask()`, `tests/test_preprocess.py` | Kiểm tra qua unit test |
+| Run logging | Đạt | `src/run_log/run_log.py`, hai run log | Đủ config.json, env.json, run.log; có START, END và SUMMARY |
 | Unit test PASS | Đạt | `python -m pytest -q`: 54 passed | Đã chạy |
-| Smoke run PASS | Chưa xác nhận | Chưa có log smoke run | Chưa ghi nhận bằng chứng |
-| Normal run PASS | Chưa xác nhận | Chưa có log normal run | Chưa ghi nhận bằng chứng |
+| Smoke run PASS | Đạt | `outputs/_smoke/logs/20261218_071356_353914_B1_SMOKE/` | Kiểm tra module B1 và logging trên dữ liệu đầy đủ |
+| Normal run PASS | Đạt | `outputs/logs/20261218_071407_707579_B1_NORMAL/` | Kiểm tra module B1 và logging trên dữ liệu đầy đủ |
+
+**Lưu ý về phạm vi audit:** Smoke và Normal đã xác nhận các module B1 cùng cơ chế logging hoạt động trên dữ liệu đầy đủ. Hai lần chạy này chưa thực hiện huấn luyện hoặc đánh giá mô hình end-to-end.
+
+### Bằng chứng Smoke run
+
+- **Run ID:** `20261218_071356_353914_B1_SMOKE`
+- **Task code:** `B1_SMOKE`
+- **Smoke mode:** `True`
+- **Trạng thái:** PASS
+- **Thư mục:** `outputs/_smoke/logs/20261218_071356_353914_B1_SMOKE/`
+
+### Bằng chứng Normal run
+
+- **Run ID:** `20261218_071407_707579_B1_NORMAL`
+- **Task code:** `B1_NORMAL`
+- **Smoke mode:** `False`
+- **Trạng thái:** PASS
+- **Thư mục:** `outputs/logs/20261218_071407_707579_B1_NORMAL/`
+
+### Nội dung logging đã xác nhận
+
+Cả hai lần chạy đều tạo đủ ba file:
+
+- `config.json`
+- `env.json`
+- `run.log`
+
+Trong `run.log` có các thông tin:
+
+- `RUN START`
+- Run ID
+- Task code
+- Smoke mode
+- Thời điểm bắt đầu
+- Thông tin xử lý dữ liệu
+- `RUN END`
+- Thời điểm kết thúc
+- `SUMMARY`
+
+### Kết quả dữ liệu trong hai lần chạy
+
+| Thông tin | Kết quả |
+|---|---:|
+| Raw rows | 13.611 |
+| Clean rows | 13.543 |
+| Duplicates removed | 68 |
+| Train rows | 10.834 |
+| Test rows | 2.709 |
+| Split rows | 13.543 |
 
 ## Q&A dự kiến khi vấn đáp
 
