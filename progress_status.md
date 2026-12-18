@@ -1,7 +1,7 @@
 # Tiến độ đồ án KTDL Dry Bean
 
 - **Created**: 2026-12-16T10:51:47+07:00 (Thư, AI hỗ trợ)
-- **Last Updated**: 2026-12-18T10:20:10+07:00 (Toàn, AI hỗ trợ) — A0 bước S4–S5
+- **Last Updated**: 2026-12-18T10:28:52+07:00 (Toàn, AI hỗ trợ) — A0 bước S6 (PR #31)
 - **Status**: In Progress
 - **Purpose**: File sống, cập nhật sau mỗi bước: bảng tiến độ theo mã việc, kiểm chứng, nhật ký, blocker. Thư đọc file này để nắm toàn bài.
 - **Dựa trên**: khuôn PROGRESS của skill `verify-first-workflow`.
@@ -17,7 +17,7 @@ Trạng thái: ⬜ chưa làm · 🟨 đang làm · ✅ xong (chỉ ✅ sau khi 
 |---|---|---|---|---|---|---|---|---|
 | L0 | Dựng repo và quy tắc | Thư | 🟨 | — | — | — | — | |
 | B1 | Pipeline, file chia dữ liệu | Tiền | ⬜ | | | | | Chờ L0 |
-| A0 | Khung code phân lớp, phân cụm | Toàn | 🟨 | | | | | Nhánh `A0-khung-code`; S0–S5 xong, chờ PR; bàn giao `docs/reviews/HANDOFF_A0_20261218.md` |
+| A0 | Khung code phân lớp, phân cụm | Toàn | 🟨 | `20261218_101421_smoke_A2`, `20261218_101924_smoke_A4` | — (chờ G1) | 46 passed | chờ review PR #31 | Nhánh `A0-khung-code`; S0–S6 xong; bàn giao `docs/reviews/HANDOFF_A0_20261218.md` |
 | A1–A6 | Phân lớp, chọn đặc trưng, phân cụm | Toàn | ⬜ | | | | | Chờ G1 |
 | B2–B7 | Luật kết hợp, CBA, đối chiếu bài gốc | Tiền | ⬜ | | | | | Chờ G1 |
 
