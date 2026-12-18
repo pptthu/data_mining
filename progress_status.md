@@ -1,7 +1,7 @@
 # Tiến độ đồ án KTDL Dry Bean
 
 - **Created**: 2026-12-16T10:51:47+07:00 (Thư, AI hỗ trợ)
-- **Last Updated**: 2026-12-16T10:51:47+07:00 (Thư, AI hỗ trợ) — tạo file
+- **Last Updated**: 2026-12-18T09:59:56+07:00 (Toàn, AI hỗ trợ) — A0 bước S0–S1
 - **Status**: In Progress
 - **Purpose**: File sống, cập nhật sau mỗi bước: bảng tiến độ theo mã việc, kiểm chứng, nhật ký, blocker. Thư đọc file này để nắm toàn bài.
 - **Dựa trên**: khuôn PROGRESS của skill `verify-first-workflow`.
@@ -17,7 +17,7 @@ Trạng thái: ⬜ chưa làm · 🟨 đang làm · ✅ xong (chỉ ✅ sau khi 
 |---|---|---|---|---|---|---|---|---|
 | L0 | Dựng repo và quy tắc | Thư | 🟨 | — | — | — | — | |
 | B1 | Pipeline, file chia dữ liệu | Tiền | ⬜ | | | | | Chờ L0 |
-| A0 | Khung code phân lớp, phân cụm | Toàn | ⬜ | | | | | |
+| A0 | Khung code phân lớp, phân cụm | Toàn | 🟨 | | | | | Nhánh `A0-khung-code`; S0–S1 xong; bàn giao `docs/reviews/HANDOFF_A0_20261218.md` |
 | A1–A6 | Phân lớp, chọn đặc trưng, phân cụm | Toàn | ⬜ | | | | | Chờ G1 |
 | B2–B7 | Luật kết hợp, CBA, đối chiếu bài gốc | Tiền | ⬜ | | | | | Chờ G1 |
 
@@ -32,12 +32,14 @@ Trạng thái: ⬜ chưa làm · 🟨 đang làm · ✅ xong (chỉ ✅ sau khi 
 ## 3. Audit nhanh (cái gì chạy thật)
 
 - `<lệnh>` → <pass/fail + output chính> (YYYY-MM-DD)
+- `python -m pytest -q` (Python 3.11.9, nhánh `A0-khung-code`) → 34 passed in 1.19s (2026-12-18, Toàn)
 
 ## 4. Nhật ký
 
 Mỗi buổi làm một dòng (tóm tắt 5 dòng thì ghi ở issue của việc đó, ở đây chỉ một dòng).
 
 - YYYY-MM-DD <người>: <mã việc> <đổi gì> → <kiểm bằng gì>
+- 2026-12-18 Toàn: A0 dựng venv 3.11, tạo nhánh, chép dữ liệu vào `data/raw/`; chốt nested CV cho A2 → pytest 34 passed, kiểm file xlsx 13.611 × 17, 68 dòng trùng (HOROZ)
 
 ## 5. Blockers
 
