@@ -1,9 +1,9 @@
 # B1 — Pipeline và chia dữ liệu (v1)
 
 - **Created**: 2026-12-18T00:00:00+07:00 (Tiền, AI hỗ trợ)
-- **Last Updated**: 2026-12-18T00:00:00+07:00 (Tiền, AI hỗ trợ) — tạo bản Desc ban đầu
-- **Status**: To Do
-- **Duyệt**: chưa
+- **Last Updated**: 2026-12-18T12:00:00+07:00 (Tiền, AI hỗ trợ) — cập nhật kết quả triển khai và kiểm thử B1
+- **Status**: In Progress
+- **Duyệt**: chưa — chờ Toàn cross-review và Thư review PR #32
 - **Người phụ trách**: Tiền | **Mã việc**: B1 trong docs/TASKS.md
 - **References**: docs/PURPOSE.md §5, §6, §7; docs/TASKS.md §3.3, §4; docs/rules/RULES_v1.md §2, §3, §4; docs/rules/INTERFACES_v1.md §4
 
@@ -100,6 +100,8 @@ Kết quả mong đợi:
 - Không còn lỗi `NotImplementedError`.
 - Có kiểm tra trường hợp dữ liệu thiếu cột, dữ liệu trùng, file chia không hợp lệ và truy cập test trái phép.
 - Kiểm tra được khả năng tái lập kết quả chia dữ liệu với cùng seed.
+
+**Kết quả thực tế đã ghi nhận:** `python -m pytest -q` đạt **54 passed**.
 
 ### 2. Kiểm tra dữ liệu
 
@@ -289,17 +291,17 @@ Kết quả mong đợi:
 
 | Tiêu chí | ✔ / ✘ | Bằng chứng | Ghi chú |
 |---|---|---|---|
-| Đọc được dữ liệu gốc | Chưa | Chưa chạy | |
-| Loại đúng 68 dòng trùng | Chưa | Chưa chạy | |
-| Tạo split 80/20 | Chưa | Chưa chạy | |
-| Lưu và đọc JSON | Chưa | Chưa chạy | |
-| Khóa test | Chưa | Chưa chạy | |
-| Pipeline chuẩn hóa | Chưa | Chưa chạy | |
-| IQR không leakage | Chưa | Chưa chạy | |
-| Run logging | Chưa | Chưa chạy | |
-| Unit test PASS | Chưa | Chưa chạy | |
-| Smoke run PASS | Chưa | Chưa chạy | |
-| Normal run PASS | Chưa | Chưa chạy | |
+| Đọc được dữ liệu gốc | Chờ audit | `src/data/data.py`, `tests/test_data.py` | Chưa ghi nhận audit độc lập |
+| Loại đúng 68 dòng trùng | Chờ audit | `drop_exact_duplicates()`, unit test | Dữ liệu sau loại trùng: 13.543 dòng |
+| Tạo split 80/20 | Chờ audit | `data/splits/split_v1.json`, `tests/test_split.py` | Seed 42 |
+| Lưu và đọc JSON | Chờ audit | `save_split()`, `read_split()` | Có file split |
+| Khóa test | Chờ audit | `load_test()`, `tests/test_split.py` | Kiểm tra quyền truy cập qua unit test |
+| Pipeline chuẩn hóa | Chờ audit | `make_pipeline()`, `tests/test_preprocess.py` | |
+| IQR không leakage | Chờ audit | `iqr_outlier_mask()`, `tests/test_preprocess.py` | |
+| Run logging | Chờ audit | `src/run_log/run_log.py`, `tests/test_run_log.py` | |
+| Unit test PASS | Đạt | `python -m pytest -q`: 54 passed | Đã chạy |
+| Smoke run PASS | Chưa xác nhận | Chưa có log smoke run | Chưa ghi nhận bằng chứng |
+| Normal run PASS | Chưa xác nhận | Chưa có log normal run | Chưa ghi nhận bằng chứng |
 
 ## Q&A dự kiến khi vấn đáp
 
