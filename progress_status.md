@@ -1,7 +1,7 @@
 # Tiến độ đồ án KTDL Dry Bean
 
 - **Created**: 2026-12-16T10:51:47+07:00 (Thư, AI hỗ trợ)
-- **Last Updated**: 2026-12-16T10:51:47+07:00 (Thư, AI hỗ trợ) — tạo file
+- **Last Updated**: 2026-12-18 (Tiền) — cập nhật tiến độ B1 và PR #32
 - **Status**: In Progress
 - **Purpose**: File sống, cập nhật sau mỗi bước: bảng tiến độ theo mã việc, kiểm chứng, nhật ký, blocker. Thư đọc file này để nắm toàn bài.
 - **Dựa trên**: khuôn PROGRESS của skill `verify-first-workflow`.
@@ -16,7 +16,7 @@ Trạng thái: ⬜ chưa làm · 🟨 đang làm · ✅ xong (chỉ ✅ sau khi 
 | Mã | Việc | Người | Trạng thái | Smoke run | Normal run | Test | Audit | Ghi chú |
 |---|---|---|---|---|---|---|---|---|
 | L0 | Dựng repo và quy tắc | Thư | 🟨 | — | — | — | — | |
-| B1 | Pipeline, file chia dữ liệu | Tiền | ⬜ | | | | | Chờ L0 |
+| B1 | Pipeline, file chia dữ liệu | Tiền | 🟨 | Chưa ghi nhận | Chưa ghi nhận | 54 passed | Chờ audit | PR #32 đã mở, liên kết Issue #18 |
 | A0 | Khung code phân lớp, phân cụm | Toàn | ⬜ | | | | | |
 | A1–A6 | Phân lớp, chọn đặc trưng, phân cụm | Toàn | ⬜ | | | | | Chờ G1 |
 | B2–B7 | Luật kết hợp, CBA, đối chiếu bài gốc | Tiền | ⬜ | | | | | Chờ G1 |
@@ -31,18 +31,18 @@ Trạng thái: ⬜ chưa làm · 🟨 đang làm · ✅ xong (chỉ ✅ sau khi 
 
 ## 3. Audit nhanh (cái gì chạy thật)
 
-- `<lệnh>` → <pass/fail + output chính> (YYYY-MM-DD)
+- `python -m pytest -q` → 54 passed (2026-12-18).
 
 ## 4. Nhật ký
 
 Mỗi buổi làm một dòng (tóm tắt 5 dòng thì ghi ở issue của việc đó, ở đây chỉ một dòng).
 
-- YYYY-MM-DD <người>: <mã việc> <đổi gì> → <kiểm bằng gì>
+- 2026-12-18 Tiền: B1 hoàn thiện các module data, split, preprocess, run_log và unit tests; mở PR #32, liên kết Issue #18 → `python -m pytest -q`: 54 passed.
 
 ## 5. Blockers
 
-- <cái gì chặn> — cần <ai / cái gì> để gỡ
+- B1 chưa hoàn tất audit — cần review chéo từ Toàn và phê duyệt PR từ Thư.
 
 ## 6. Bước tiếp theo
 
-- <MỘT việc cụ thể, có người làm>
+- Tiền: bổ sung bằng chứng Smoke/Normal run và hoàn thiện audit B1 trong PR #32.
