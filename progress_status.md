@@ -42,6 +42,7 @@ Mỗi buổi làm một dòng (tóm tắt 5 dòng thì ghi ở issue của việ
 - YYYY-MM-DD <người>: <mã việc> <đổi gì> → <kiểm bằng gì>
 - 2026-12-18 Toàn: A0 dựng venv 3.11, tạo nhánh, chép dữ liệu vào `data/raw/`; chốt nested CV cho A2 → pytest 34 passed, kiểm file xlsx 13.611 × 17, 68 dòng trùng (HOROZ)
 - 2026-12-18 Toàn: A1 (làm sớm) điền 4 hàm `evaluate.py`, thêm 10 test (đáp án slide Ch4 s59, `load_iris`) → pytest 44 passed
+- 2026-12-18 Toàn: A0 khung `notebooks/A2_phan_lop.ipynb` (dữ liệu, chia TẠM, baseline, confusion matrix) + `classify.make_baselines` → pytest 46 passed; smoke `20261218_101421_smoke_A2` chạy hết (500 dòng, 10 fold)
 
 ## 5. Blockers
 
