@@ -33,3 +33,4 @@ data/raw/*
 
 # ---- Đầu ra smoke run: không commit ----
 outputs/_smoke/
+outputs/logs/

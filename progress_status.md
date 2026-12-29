@@ -1,9 +1,9 @@
-# Tiến độ đồ án KTDL Dry Bean
+# Tiến độ dự án KTDL Dry Bean
 
 - **Created**: 2026-12-16T10:51:47+07:00 (Thư, AI hỗ trợ)
-- **Last Updated**: 2026-12-18T10:28:52+07:00 (Toàn, AI hỗ trợ) — A0 bước S6 (PR #31)
+- **Last Updated**: 2026-12-18T14:16:00+07:00 (Tiền) — hợp nhất tiến độ A0/A1 và B1, kết quả kiểm thử, Smoke/Normal và logging
 - **Status**: In Progress
-- **Purpose**: File sống, cập nhật sau mỗi bước: bảng tiến độ theo mã việc, kiểm chứng, nhật ký, blocker. Thư đọc file này để nắm toàn bài.
+- **Purpose**: File sống, cập nhật sau mỗi bước: bảng tiến độ theo mã việc, kiểm chứng, nhật ký, blocker. Thư đọc file này để nắm toàn bộ bài.
 - **Dựa trên**: khuôn PROGRESS của skill `verify-first-workflow`.
 - **References**: [docs/TASKS.md](docs/TASKS.md), [docs/reviews/](docs/reviews/)
 
@@ -11,13 +11,13 @@
 
 ## 1. Bảng tiến độ
 
-Trạng thái: ⬜ chưa làm · 🟨 đang làm · ✅ xong (chỉ ✅ sau khi audit).
+Trạng thái: ⬜ chưa làm · 🟡 đang làm · ✅ xong (chỉ ✅ sau khi audit).
 
 | Mã | Việc | Người | Trạng thái | Smoke run | Normal run | Test | Audit | Ghi chú |
 |---|---|---|---|---|---|---|---|---|
-| L0 | Dựng repo và quy tắc | Thư | 🟨 | — | — | — | — | |
-| B1 | Pipeline, file chia dữ liệu | Tiền | ⬜ | | | | | Chờ L0 |
-| A0 | Khung code phân lớp, phân cụm | Toàn | 🟨 | `20261218_101421_smoke_A2`, `20261218_101924_smoke_A4` | — (chờ G1) | 46 passed | chờ review PR #31 | Nhánh `A0-khung-code`; S0–S6 xong; bàn giao `docs/reviews/HANDOFF_A0_20261218.md` |
+| L0 | Dựng repo và quy tắc | Thư | 🟡 | — | — | — | — | |
+| B1 | Pipeline, file chia dữ liệu | Tiền | 🟡 | PASS | PASS | 54 passed | Chờ review | PR #32 đã mở, liên kết Issue #18; đã kiểm tra logging |
+| A0 | Khung code phân lớp, phân cụm | Toàn | 🟡 | `20261218_101421_smoke_A2`, `20261218_101924_smoke_A4` | — (chờ G1) | 46 passed | Chờ review PR #31 | Nhánh `A0-khung-code`; S0–S6 xong; bàn giao `docs/reviews/HANDOFF_A0_20261218.md` |
 | A1–A6 | Phân lớp, chọn đặc trưng, phân cụm | Toàn | ⬜ | | | | | Chờ G1 |
 | B2–B7 | Luật kết hợp, CBA, đối chiếu bài gốc | Tiền | ⬜ | | | | | Chờ G1 |
 
@@ -26,30 +26,62 @@ Trạng thái: ⬜ chưa làm · 🟨 đang làm · ✅ xong (chỉ ✅ sau khi 
 | Gate | Ngày dự kiến | Trạng thái | Biên bản |
 |---|---|---|---|
 | G1: pipeline và file chia dữ liệu | Ngày 3 | ⬜ | `docs/reviews/G1_<YYYYMMDD>.md` |
-| G2: họp giữa kỳ | Ngày 7 | ⬜ | `docs/reviews/G2_<YYYYMMDD>.md` |
+| G2: hợp giữa kỳ | Ngày 7 | ⬜ | `docs/reviews/G2_<YYYYMMDD>.md` |
 | G3: chốt trước khi mở test | Ngày 11 | ⬜ | `docs/reviews/G3_<YYYYMMDD>.md` |
 
 ## 3. Audit nhanh (cái gì chạy thật)
 
-- `<lệnh>` → <pass/fail + output chính> (YYYY-MM-DD)
-- `python -m pytest -q` (Python 3.11.9, nhánh `A0-khung-code`) → 34 passed in 1.19s (2026-12-18, Toàn)
-- `python -m pytest -q` sau khi điền `src/evaluate/evaluate.py` → 44 passed in 1.71s (2026-12-18, Toàn)
-- `python -m pytest -q` sau S4 → 46 passed in 1.82s (2026-12-18, Toàn)
+### B1 — Tiền
+
+- `python -m pytest -q` → **54 passed** (2026-12-18).
+- Smoke B1 → **PASS**:
+  `outputs/_smoke/logs/20261218_071356_353914_B1_SMOKE/`
+- Normal B1 → **PASS**:
+  `outputs/logs/20261218_071407_707579_B1_NORMAL/`
+- Cả hai lần chạy đều tạo:
+  - `config.json`
+  - `env.json`
+  - `run.log`
+- Log có ghi nhận `RUN START`, `RUN END` và `SUMMARY`.
+- Dữ liệu xử lý:
+  - Raw rows: 13.611.
+  - Clean rows: 13.543.
+  - Duplicates removed: 68.
+  - Train rows: 10.834.
+  - Test rows: 2.709.
+
+**Lưu ý:** Smoke và Normal xác nhận các module B1 cùng cơ chế logging hoạt động trên dữ liệu đầy đủ. Đây chưa phải kết quả huấn luyện hoặc đánh giá mô hình end-to-end.
+
+### A0/A1 — Toàn
+
+- `python -m pytest -q` trên nhánh `A0-khung-code`, Python 3.11.9 → **34 passed in 1.19s** (2026-12-18).
+- Sau khi điền `src/evaluate/evaluate.py` → **44 passed in 1.71s**.
+- Sau S4 → **46 passed in 1.82s**.
+- Smoke A2: `20261218_101421_smoke_A2` chạy hoàn tất (500 dòng, 10 folds).
+- Smoke A4: `20261218_101924_smoke_A4` chạy hoàn tất.
+- Đã đọc lại file Excel bằng pandas và đối chiếu dữ liệu; ghi nhận 13.611 dòng × 17 cột, có 68 dòng trùng HOROZ.
 
 ## 4. Nhật ký
 
 Mỗi buổi làm một dòng (tóm tắt 5 dòng thì ghi ở issue của việc đó, ở đây chỉ một dòng).
 
-- YYYY-MM-DD <người>: <mã việc> <đổi gì> → <kiểm bằng gì>
-- 2026-12-18 Toàn: A0 dựng venv 3.11, tạo nhánh, chép dữ liệu vào `data/raw/`; chốt nested CV cho A2 → pytest 34 passed, kiểm file xlsx 13.611 × 17, 68 dòng trùng (HOROZ)
-- 2026-12-18 Toàn: A1 (làm sớm) điền 4 hàm `evaluate.py`, thêm 10 test (đáp án slide Ch4 s59, `load_iris`) → pytest 44 passed
-- 2026-12-18 Toàn: A0 khung `notebooks/A2_phan_lop.ipynb` (dữ liệu, chia TẠM, baseline, confusion matrix) + `classify.make_baselines` → pytest 46 passed; smoke `20261218_101421_smoke_A2` chạy hết (500 dòng, 10 fold)
+- 2026-12-18 — Tiền: B1 hoàn thiện các module data, split, preprocess, run_log và unit tests; mở PR #32, liên kết Issue #18 → `python -m pytest -q`: 54 passed.
+- 2026-12-18 — Tiền: Kiểm tra Smoke và Normal B1 thành công; xác nhận logging tạo `config.json`, `env.json`, `run.log`, có `RUN START`, `RUN END` và `SUMMARY`.
+- 2026-12-18 — Toàn: A0 dựng venv 3.11, tạo nhánh, chép dữ liệu vào `data/raw/`; chốt nested CV cho A2 → pytest 34 passed, kiểm tra file Excel 13.611 × 17, 68 dòng trùng (HOROZ).
+- 2026-12-18 — Toàn: A1 làm sớm, điền 4 hàm `src/evaluate/evaluate.py`, thêm 10 test; đáp án đối chiếu slide Ch4 s59 và `load_iris` → pytest 44 passed.
+- 2026-12-18 — Toàn: A0 dựng khung `notebooks/A2_phan_lop.ipynb` (dữ liệu, chia tạm, baseline, confusion matrix) và `classify.make_baselines` → pytest 46 passed; smoke `20261218_101421_smoke_A2` chạy hoàn tất (500 dòng, 10 folds).
+- 2026-12-18 — Toàn: A0 dựng khung `notebooks/A4_phan_cum.ipynb` (dữ liệu, chia tạm, bảng thang đo đặc trưng, danh sách việc A4) → smoke `20261218_101924_smoke_A4` chạy hoàn tất; pytest 46 passed.
 
 ## 5. Blockers
 
-- <cái gì chặn> — cần <ai / cái gì> để gỡ
+- B1: Đã triển khai và kiểm thử; đang chờ Toàn cross-review và Thư review, phê duyệt PR #32.
+- A0: Đã hoàn thành các bước S0–S6; đang chờ review PR #31.
+- Toàn: Cross-review B1 và tích hợp `run_log` vào `evaluate.py` theo interface chung.
+- Chưa đánh dấu B1 hoàn tất cho đến khi hoàn thành audit và review theo quy trình nhóm.
 
 ## 6. Bước tiếp theo
 
-- <MỘT việc cụ thể, có người làm>
-- 2026-12-18 Toàn: A0 khung `notebooks/A4_phan_cum.ipynb` (dữ liệu, chia TẠM, bảng thang đo đặc trưng, danh sách việc A4) → smoke `20261218_101924_smoke_A4` chạy hết; pytest 46 passed
+- Tiền: Cập nhật bằng chứng Smoke/Normal và tài liệu audit B1 trong PR #32.
+- Toàn: Cross-review B1; tích hợp `run_log` vào `evaluate.py` theo interface chung; tiếp tục các phần A1–A6 sau G1.
+- Thư: Review và phê duyệt PR #32.
+- Nhóm: Hoàn thành G1 trước khi chuyển sang các phần việc tiếp theo.
