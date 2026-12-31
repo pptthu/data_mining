@@ -1,7 +1,7 @@
 # Tiến độ dự án KTDL Dry Bean
 
 - **Created**: 2026-12-16T10:51:47+07:00 (Thư, AI hỗ trợ)
-- **Last Updated**: 2026-12-31T08:15:00+07:00 (Toàn, AI hỗ trợ) — A1 nối dữ liệu thật và `run_log`, smoke run
+- **Last Updated**: 2026-12-31T08:20:00+07:00 (Toàn, AI hỗ trợ) — normal run A1, giả định G1 đạt
 - **Status**: In Progress
 - **Purpose**: File sống, cập nhật sau mỗi bước: bảng tiến độ theo mã việc, kiểm chứng, nhật ký, blocker. Thư đọc file này để nắm toàn bộ bài.
 - **Dựa trên**: khuôn PROGRESS của skill `verify-first-workflow`.
@@ -18,7 +18,7 @@ Trạng thái: ⬜ chưa làm · 🟡 đang làm · ✅ xong (chỉ ✅ sau khi 
 | L0 | Dựng repo và quy tắc | Thư | 🟡 | — | — | — | — | |
 | B1 | Pipeline, file chia dữ liệu | Tiền | 🟡 | PASS | PASS | 54 passed | Chờ review | PR #32 đã mở, liên kết Issue #18; đã kiểm tra logging |
 | A0 | Khung code phân lớp, phân cụm | Toàn | 🟡 | `20261218_101421_smoke_A2`, `20261218_101924_smoke_A4` | — (chờ G1) | 46 passed | PR #31 đã merge | Nhánh `A0-khung-code`; S0–S6 xong; bàn giao `docs/reviews/HANDOFF_A0_20261218.md` |
-| A1 | Baseline (Dummy, Decision Tree) | Toàn | 🟡 | `20261231_010916_228087_A1` | — (chờ G1) | 66 passed | | Nhánh `A1-baseline` |
+| A1 | Baseline (Dummy, Decision Tree) | Toàn | 🟡 | `20261231_010916_228087_A1` | `20261231_011408_530321_A1` (tạm, Thư chưa duyệt G1) | 66 passed | Chờ review | Nhánh `A1-baseline` |
 | A2–A6 | Phân lớp, chọn đặc trưng, phân cụm | Toàn | ⬜ | | | | | Chờ G1 |
 | B2–B7 | Luật kết hợp, CBA, đối chiếu bài gốc | Tiền | ⬜ | | | | | Chờ G1 |
 
@@ -73,11 +73,12 @@ Mỗi buổi làm một dòng (tóm tắt 5 dòng thì ghi ở issue của việ
 - 2026-12-18 — Toàn: A0 dựng khung `notebooks/A2_phan_lop.ipynb` (dữ liệu, chia tạm, baseline, confusion matrix) và `classify.make_baselines` → pytest 46 passed; smoke `20261218_101421_smoke_A2` chạy hoàn tất (500 dòng, 10 folds).
 - 2026-12-18 — Toàn: A0 dựng khung `notebooks/A4_phan_cum.ipynb` (dữ liệu, chia tạm, bảng thang đo đặc trưng, danh sách việc A4) → smoke `20261218_101924_smoke_A4` chạy hoàn tất; pytest 46 passed.
 - 2026-12-31 — Toàn: A1 thay bản chia TẠM trong `notebooks/A2_phan_lop.ipynb` bằng `load_raw`, `drop_exact_duplicates`, `load_train`; nối `run_log`; đổi tên kết quả thành `A1_baseline_cv.csv` → smoke `20261231_010916_228087_A1` chạy hết (500 dòng, 10 fold), pytest 66 passed.
+- 2026-12-31 — Toàn: A1 chạy normal run `20261231_011408_530321_A1` theo ý Toàn, giả định G1 đạt (Thư chưa duyệt) → Decision Tree Macro-F1 0,9126 ± 0,0097; tính lại từ `oof_pred.csv` khớp.
 
 ## 5. Blockers
 
 - B1: Đã triển khai và kiểm thử; đang chờ Toàn cross-review và Thư review, phê duyệt PR #32.
-- A1: Chờ Thư duyệt G1 (#4) để chạy normal run.
+- A1: Normal run đã chạy tạm; cần Thư duyệt G1 (#4) để số chính thức. Nếu file split đổi thì chạy lại.
 - Toàn: Cross-review B1 và tích hợp `run_log` vào `evaluate.py` theo interface chung.
 - Chưa đánh dấu B1 hoàn tất cho đến khi hoàn thành audit và review theo quy trình nhóm.
 
