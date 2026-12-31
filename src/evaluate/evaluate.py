@@ -93,7 +93,7 @@ def cv_evaluate(estimator, X, y, run_dir: Path | None = None, fit_params_fn=None
 
     folds = pd.DataFrame(rows)
     if run_dir is not None:
-        # shortcut: ghi CSV trực tiếp; nối vào run_log khi Tiền xong B1
+        # run_log chỉ ghi run.log/config/env; nơi gọi mở và đóng run, hàm này chỉ ghi bảng
         run_dir = Path(run_dir)
         run_dir.mkdir(parents=True, exist_ok=True)
         folds.to_csv(run_dir / "folds.csv", index=False)
