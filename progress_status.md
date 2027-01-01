@@ -1,7 +1,7 @@
 # Tiến độ dự án KTDL Dry Bean
 
 - **Created**: 2026-12-16T10:51:47+07:00 (Thư, AI hỗ trợ)
-- **Last Updated**: 2026-12-18T14:16:00+07:00 (Tiền) — hợp nhất tiến độ A0/A1 và B1, kết quả kiểm thử, Smoke/Normal và logging
+- **Last Updated**: 2026-12-30T10:00:00+07:00 (Tiền, AI hỗ trợ) — thêm tiến độ B2 (`src/rules/rules.py`, unit test, notebook, smoke run)
 - **Status**: In Progress
 - **Purpose**: File sống, cập nhật sau mỗi bước: bảng tiến độ theo mã việc, kiểm chứng, nhật ký, blocker. Thư đọc file này để nắm toàn bộ bài.
 - **Dựa trên**: khuôn PROGRESS của skill `verify-first-workflow`.
@@ -19,7 +19,8 @@ Trạng thái: ⬜ chưa làm · 🟡 đang làm · ✅ xong (chỉ ✅ sau khi 
 | B1 | Pipeline, file chia dữ liệu | Tiền | 🟡 | PASS | PASS | 54 passed | Chờ review | PR #32 đã mở, liên kết Issue #18; đã kiểm tra logging |
 | A0 | Khung code phân lớp, phân cụm | Toàn | 🟡 | `20261218_101421_smoke_A2`, `20261218_101924_smoke_A4` | — (chờ G1) | 46 passed | Chờ review PR #31 | Nhánh `A0-khung-code`; S0–S6 xong; bàn giao `docs/reviews/HANDOFF_A0_20261218.md` |
 | A1–A6 | Phân lớp, chọn đặc trưng, phân cụm | Toàn | ⬜ | | | | | Chờ G1 |
-| B2–B7 | Luật kết hợp, CBA, đối chiếu bài gốc | Tiền | ⬜ | | | | | Chờ G1 |
+| B2 | Rời rạc hóa phân vị, Apriori theo từng giống | Tiền | 🟡 | PASS (`20261230_025955_681003_B2_SMOKE`) | — (chờ G1) | 77 passed | Chờ duyệt desc & PR | Nhánh `B2-luat-ket-hop`; đủ `rules.py`, 15 test `test_rules.py`, `notebooks/B2_luat_ket_hop.ipynb` |
+| B3–B7 | CBA, đối chiếu bài gốc | Tiền | ⬜ | | | | | Chờ B2 / G1 |
 
 ## 2. Gate
 
@@ -52,6 +53,14 @@ Trạng thái: ⬜ chưa làm · 🟡 đang làm · ✅ xong (chỉ ✅ sau khi 
 
 **Lưu ý:** Smoke và Normal xác nhận các module B1 cùng cơ chế logging hoạt động trên dữ liệu đầy đủ. Đây chưa phải kết quả huấn luyện hoặc đánh giá mô hình end-to-end.
 
+### B2 — Tiền
+
+- `python3.11 -m pytest -q` → **77 passed, 1 warning in 5.03s** (2026-12-30; riêng `tests/test_rules.py`: **15/15 passed**).
+- Smoke B2 → **PASS** (500 dòng train phân tầng, không đọc test):
+  `outputs/_smoke/logs/20261230_025955_681003_B2_SMOKE/`
+- Kiểm đủ file smoke: `config.json`, `env.json`, `run.log` (`RUN START`, `RUN END`, `SUMMARY`), `B2_rules_3bins.csv`, `B2_rules_5bins.csv`, `B2_class_summary.csv`, `B2_classes_below_threshold.csv`, `B2_rules_comparison.png`.
+- Chưa chạy Normal run để tuân thủ `RULES_v1.md §2` (chờ biên bản Gate G1 từ Thư).
+
 ### A0/A1 — Toàn
 
 - `python -m pytest -q` trên nhánh `A0-khung-code`, Python 3.11.9 → **34 passed in 1.19s** (2026-12-18).
@@ -71,6 +80,7 @@ Mỗi buổi làm một dòng (tóm tắt 5 dòng thì ghi ở issue của việ
 - 2026-12-18 — Toàn: A1 làm sớm, điền 4 hàm `src/evaluate/evaluate.py`, thêm 10 test; đáp án đối chiếu slide Ch4 s59 và `load_iris` → pytest 44 passed.
 - 2026-12-18 — Toàn: A0 dựng khung `notebooks/A2_phan_lop.ipynb` (dữ liệu, chia tạm, baseline, confusion matrix) và `classify.make_baselines` → pytest 46 passed; smoke `20261218_101421_smoke_A2` chạy hoàn tất (500 dòng, 10 folds).
 - 2026-12-18 — Toàn: A0 dựng khung `notebooks/A4_phan_cum.ipynb` (dữ liệu, chia tạm, bảng thang đo đặc trưng, danh sách việc A4) → smoke `20261218_101924_smoke_A4` chạy hoàn tất; pytest 46 passed.
+- 2026-12-30 — Tiền: B2 hoàn thiện `src/rules/rules.py` (`QuantileDiscretizer`, `to_onehot`, `mine_class_rules`, `score_rules`), 15 unit test trong `tests/test_rules.py`, `docs/plans/B2_luat_ket_hop_v1.md` và `notebooks/B2_luat_ket_hop.ipynb` trên nhánh `B2-luat-ket-hop` → `python3.11 -m pytest -q`: 77 passed; smoke `20261230_025955_681003_B2_SMOKE` PASS.
 
 ## 5. Blockers
 
