@@ -74,7 +74,7 @@ Trạng thái (TT): ⬜ chưa làm · 🟨 đang làm · ✅ xong (ghi bằng ch
 | Mã | Việc | File | Đầu ra | Phụ thuộc | Ngày | Giờ | TT |
 |---|---|---|---|---|---|---|---|
 | B1 ★ | Tải dữ liệu, loại 68 dòng trùng (còn 13.543), pipeline tiền xử lý (IQR chỉ để phát hiện, z-score), chia phân tầng 80/20 seed cố định, chặn đọc test trước G3; unit test | `src/run_log/run_log.py`, `src/data/data.py`, `src/split/split.py`, `src/preprocess/preprocess.py`, `tests/test_<module>.py` | `data/splits/split_v1.json`, test pass | L0 | 1–3 | 8 | ⬜ |
-| B2 ★ | Rời rạc hóa phân vị (3 và 5 bin, học trên train); Apriori riêng từng giống; luật {tổ hợp} → giống; support, confidence, lift, Kulczynski + IR | `src/rules/rules.py`, `notebooks/B2_luat_ket_hop.ipynb` | Bảng luật từng giống; giống không đạt ngưỡng | G1 | 4–7 | 9 | ⬜ |
+| B2 ★ | Rời rạc hóa phân vị (3 và 5 bin, học trên train); Apriori riêng từng giống; luật {tổ hợp} → giống; support, confidence, lift, Kulczynski + IR | `src/rules/rules.py`, `notebooks/B2_luat_ket_hop.ipynb` | Bảng luật từng giống; giống không đạt ngưỡng | G1 | 4–7 | 9 | 🟨 |
 | B3 ★ | Bộ phân lớp dựa trên luật (khung CBA): xếp hạng confidence → support → luật ngắn; database coverage; loại lift < 1; giống mặc định; dự đoán luật đầu tiên khớp và bỏ phiếu đa số | `src/cba/cba.py`, `notebooks/B3_cba.ipynb` | Macro-F1 (CV), số luật, độ dài luật | B2 | 7–10 | 7 | ⬜ |
 | B4 | So với Decision Tree có số lá tương đương số luật | `notebooks/B3_cba.ipynb` | Bảng so sánh | B3 | 10 | 1 | ⬜ |
 | B5 | Đối chiếu bài gốc: SVM, 10-fold CV trên toàn bộ 13.543 dòng, báo cáo tách riêng | `notebooks/B5_doi_chieu_bai_goc.ipynb` | Accuracy, Macro-F1 | G1 | 5 hoặc 10 | 2 | ⬜ |
