@@ -1,7 +1,7 @@
 # Tiến độ dự án KTDL Dry Bean
 
 - **Created**: 2026-12-16T10:51:47+07:00 (Thư, AI hỗ trợ)
-- **Last Updated**: 2027-01-02T23:18:00+07:00 (Tiền, AI hỗ trợ) — thêm tiến độ B3 (`src/cba/cba.py`, unit test, notebook, smoke run)
+- **Last Updated**: 2027-01-02T23:32:00+07:00 (Tiền, AI hỗ trợ) — thêm mục B4 (so sánh CBA vs Decision Tree số lá tương đương) trong `notebooks/B3_cba.ipynb`
 - **Status**: In Progress
 - **Purpose**: File sống, cập nhật sau mỗi bước: bảng tiến độ theo mã việc, kiểm chứng, nhật ký, blocker. Thư đọc file này để nắm toàn bộ bài.
 - **Dựa trên**: khuôn PROGRESS của skill `verify-first-workflow`.
@@ -21,7 +21,8 @@ Trạng thái: ⬜ chưa làm · 🟡 đang làm · ✅ xong (chỉ ✅ sau khi 
 | A1–A6 | Phân lớp, chọn đặc trưng, phân cụm | Toàn | ⬜ | | | | | Chờ G1 |
 | B2 | Rời rạc hóa phân vị, Apriori theo từng giống | Tiền | 🟡 | PASS (`20261230_025955_681003_B2_SMOKE`) | — (chờ G1) | 77 passed | Chờ duyệt desc & PR | Nhánh `B2-luat-ket-hop`; đủ `rules.py`, 15 test `test_rules.py`, `notebooks/B2_luat_ket_hop.ipynb` |
 | B3 | Bộ phân lớp kiểu CBA (`first`, `vote`) | Tiền | 🟡 | PASS (`20270102_162502_167329_B3_SMOKE`) | — (chờ B2 merge & G1) | 84 passed | Chờ duyệt desc & PR | Nhánh `B3-cba` tách từ `origin/B2-luat-ket-hop`; đủ `cba.py`, 11 test `test_cba.py`, `notebooks/B3_cba.ipynb` |
-| B4–B7 | So với DT, đối chiếu bài gốc | Tiền | ⬜ | | | | | Chờ B3 / G1 |
+| B4 | So với Decision Tree có số lá tương đương số luật | Tiền | 🟡 | PASS (`20270102_163233_841830_B3_SMOKE`) | — (chờ B2/B3 merge & G1) | 84 passed | Chờ review PR | Nhánh `B4-so-sanh-dt` tách từ `origin/B3-cba`; mục 5 trong `notebooks/B3_cba.ipynb` |
+| B5–B7 | Đối chiếu bài gốc, test G3, báo cáo | Tiền | ⬜ | | | | | Chờ G1 / A2 (`make_svm_paper`) |
 
 ## 2. Gate
 
@@ -53,6 +54,15 @@ Trạng thái: ⬜ chưa làm · 🟡 đang làm · ✅ xong (chỉ ✅ sau khi 
   - Test rows: 2.709.
 
 **Lưu ý:** Smoke và Normal xác nhận các module B1 cùng cơ chế logging hoạt động trên dữ liệu đầy đủ. Đây chưa phải kết quả huấn luyện hoặc đánh giá mô hình end-to-end.
+
+### B4 — Tiền
+
+- `python3.11 -m pytest -q` → **84 passed, 1 warning in 3.71s** (2027-01-02).
+- Smoke B3+B4 → **PASS** (500 dòng train phân tầng, 3 fold, không đọc test):
+  `outputs/_smoke/logs/20270102_163233_841830_B3_SMOKE/`
+- Kiểm đủ file smoke B4: `B4_cba_vs_dt_folds.csv`, `B4_cba_vs_dt_summary.csv`, `B4_cba_vs_dt_comparison.png`, cùng `config.json`, `env.json`, `run.log` (`RUN START`, `RUN END`, `SUMMARY`).
+- Lưu ý: trên smoke 500 dòng (~333 dòng train/fold), DT đạt lá thuần ở `dt_n_leaves_mean = 36.67` trước khi chạm `max_leaf_nodes` — trên normal run (~9.750 dòng/fold) cần kiểm lại cột `dt_n_leaves` so với `cba_n_rules`.
+- Chưa chạy Normal run để tuân thủ `RULES_v1.md §2` (chờ PR B2/B3 merge & biên bản Gate G1 từ Thư).
 
 ### B3 — Tiền
 
@@ -91,6 +101,7 @@ Mỗi buổi làm một dòng (tóm tắt 5 dòng thì ghi ở issue của việ
 - 2026-12-18 — Toàn: A0 dựng khung `notebooks/A4_phan_cum.ipynb` (dữ liệu, chia tạm, bảng thang đo đặc trưng, danh sách việc A4) → smoke `20261218_101924_smoke_A4` chạy hoàn tất; pytest 46 passed.
 - 2026-12-30 — Tiền: B2 hoàn thiện `src/rules/rules.py` (`QuantileDiscretizer`, `to_onehot`, `mine_class_rules`, `score_rules`), 15 unit test trong `tests/test_rules.py`, `docs/plans/B2_luat_ket_hop_v1.md` và `notebooks/B2_luat_ket_hop.ipynb` trên nhánh `B2-luat-ket-hop` → `python3.11 -m pytest -q`: 77 passed; smoke `20261230_025955_681003_B2_SMOKE` PASS.
 - 2027-01-02 — Tiền: B3 hoàn thiện `src/cba/cba.py` (`CBAClassifier`: ranking, lọc `lift < 1`, database coverage, `default_class_`, `first`/`vote`), 11 unit test trong `tests/test_cba.py`, `docs/plans/B3_cba_v1.md` và `notebooks/B3_cba.ipynb` trên nhánh `B3-cba` (tách từ `origin/B2-luat-ket-hop`) → `python3.11 -m pytest -q`: 84 passed; smoke `20270102_162502_167329_B3_SMOKE` PASS.
+- 2027-01-02 — Tiền: B4 thêm mục 5 so sánh CBA vs `DecisionTreeClassifier(max_leaf_nodes=max(2, n_rules))` vào `notebooks/B3_cba.ipynb` trên nhánh `B4-so-sanh-dt` (tách từ `origin/B3-cba`) → `python3.11 -m pytest -q`: 84 passed; smoke `20270102_163233_841830_B3_SMOKE` PASS.
 
 ## 5. Blockers
 
