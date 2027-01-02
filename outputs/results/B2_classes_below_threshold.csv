@@ -1,0 +1,1 @@
+﻿n_bins,Class,n_samples_train,n_rules_total,n_rules_pass,n_rules_pass_lift_gt1,passed_threshold,best_confidence,best_support_in_class,best_lift,best_kulczynski,best_imbalance_ratio,best_rule
