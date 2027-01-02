@@ -1,7 +1,7 @@
 # Tiến độ dự án KTDL Dry Bean
 
 - **Created**: 2026-12-16T10:51:47+07:00 (Thư, AI hỗ trợ)
-- **Last Updated**: 2026-12-30T10:00:00+07:00 (Tiền, AI hỗ trợ) — thêm tiến độ B2 (`src/rules/rules.py`, unit test, notebook, smoke run)
+- **Last Updated**: 2027-01-02T23:18:00+07:00 (Tiền, AI hỗ trợ) — thêm tiến độ B3 (`src/cba/cba.py`, unit test, notebook, smoke run)
 - **Status**: In Progress
 - **Purpose**: File sống, cập nhật sau mỗi bước: bảng tiến độ theo mã việc, kiểm chứng, nhật ký, blocker. Thư đọc file này để nắm toàn bộ bài.
 - **Dựa trên**: khuôn PROGRESS của skill `verify-first-workflow`.
@@ -20,7 +20,8 @@ Trạng thái: ⬜ chưa làm · 🟡 đang làm · ✅ xong (chỉ ✅ sau khi 
 | A0 | Khung code phân lớp, phân cụm | Toàn | 🟡 | `20261218_101421_smoke_A2`, `20261218_101924_smoke_A4` | — (chờ G1) | 46 passed | Chờ review PR #31 | Nhánh `A0-khung-code`; S0–S6 xong; bàn giao `docs/reviews/HANDOFF_A0_20261218.md` |
 | A1–A6 | Phân lớp, chọn đặc trưng, phân cụm | Toàn | ⬜ | | | | | Chờ G1 |
 | B2 | Rời rạc hóa phân vị, Apriori theo từng giống | Tiền | 🟡 | PASS (`20261230_025955_681003_B2_SMOKE`) | — (chờ G1) | 77 passed | Chờ duyệt desc & PR | Nhánh `B2-luat-ket-hop`; đủ `rules.py`, 15 test `test_rules.py`, `notebooks/B2_luat_ket_hop.ipynb` |
-| B3–B7 | CBA, đối chiếu bài gốc | Tiền | ⬜ | | | | | Chờ B2 / G1 |
+| B3 | Bộ phân lớp kiểu CBA (`first`, `vote`) | Tiền | 🟡 | PASS (`20270102_162502_167329_B3_SMOKE`) | — (chờ B2 merge & G1) | 84 passed | Chờ duyệt desc & PR | Nhánh `B3-cba` tách từ `origin/B2-luat-ket-hop`; đủ `cba.py`, 11 test `test_cba.py`, `notebooks/B3_cba.ipynb` |
+| B4–B7 | So với DT, đối chiếu bài gốc | Tiền | ⬜ | | | | | Chờ B3 / G1 |
 
 ## 2. Gate
 
@@ -53,6 +54,14 @@ Trạng thái: ⬜ chưa làm · 🟡 đang làm · ✅ xong (chỉ ✅ sau khi 
 
 **Lưu ý:** Smoke và Normal xác nhận các module B1 cùng cơ chế logging hoạt động trên dữ liệu đầy đủ. Đây chưa phải kết quả huấn luyện hoặc đánh giá mô hình end-to-end.
 
+### B3 — Tiền
+
+- `python3.11 -m pytest -q` → **84 passed, 1 warning in 3.99s** (2027-01-02; riêng `tests/test_cba.py`: **11/11 passed**).
+- Smoke B3 → **PASS** (500 dòng train phân tầng, 3 fold, không đọc test):
+  `outputs/_smoke/logs/20270102_162502_167329_B3_SMOKE/`
+- Kiểm đủ file smoke: `config.json`, `env.json`, `run.log` (`RUN START`, `RUN END`, `SUMMARY`), `B3_cba_folds.csv`, `B3_cba_cv.csv`, `B3_cba_rules_3bins.csv`, `B3_cba_rules_5bins.csv`, `B3_cba_comparison.png`.
+- Chưa chạy Normal run để tuân thủ `RULES_v1.md §2` (chờ PR B2 merge & biên bản Gate G1 từ Thư).
+
 ### B2 — Tiền
 
 - `python3.11 -m pytest -q` → **77 passed, 1 warning in 5.03s** (2026-12-30; riêng `tests/test_rules.py`: **15/15 passed**).
@@ -81,6 +90,7 @@ Mỗi buổi làm một dòng (tóm tắt 5 dòng thì ghi ở issue của việ
 - 2026-12-18 — Toàn: A0 dựng khung `notebooks/A2_phan_lop.ipynb` (dữ liệu, chia tạm, baseline, confusion matrix) và `classify.make_baselines` → pytest 46 passed; smoke `20261218_101421_smoke_A2` chạy hoàn tất (500 dòng, 10 folds).
 - 2026-12-18 — Toàn: A0 dựng khung `notebooks/A4_phan_cum.ipynb` (dữ liệu, chia tạm, bảng thang đo đặc trưng, danh sách việc A4) → smoke `20261218_101924_smoke_A4` chạy hoàn tất; pytest 46 passed.
 - 2026-12-30 — Tiền: B2 hoàn thiện `src/rules/rules.py` (`QuantileDiscretizer`, `to_onehot`, `mine_class_rules`, `score_rules`), 15 unit test trong `tests/test_rules.py`, `docs/plans/B2_luat_ket_hop_v1.md` và `notebooks/B2_luat_ket_hop.ipynb` trên nhánh `B2-luat-ket-hop` → `python3.11 -m pytest -q`: 77 passed; smoke `20261230_025955_681003_B2_SMOKE` PASS.
+- 2027-01-02 — Tiền: B3 hoàn thiện `src/cba/cba.py` (`CBAClassifier`: ranking, lọc `lift < 1`, database coverage, `default_class_`, `first`/`vote`), 11 unit test trong `tests/test_cba.py`, `docs/plans/B3_cba_v1.md` và `notebooks/B3_cba.ipynb` trên nhánh `B3-cba` (tách từ `origin/B2-luat-ket-hop`) → `python3.11 -m pytest -q`: 84 passed; smoke `20270102_162502_167329_B3_SMOKE` PASS.
 
 ## 5. Blockers
 
